@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#eef1f5, #0b0e13);
+  --surface: light-dark(#ffffff, #151a22);
+  --ink: light-dark(#0f1419, #e8ecf1);
+  --muted: light-dark(#5f6b7a, #97a3b3);
+  --line: light-dark(#cfd6df, #262d38);
+  --line-strong: light-dark(#a9b3c0, #3d4754);
+  --accent: light-dark(#1428a0, #7b96ff);
+  --accent-ink: light-dark(#ffffff, #0b0e13);
+
+  --font-body:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', var(--font-body);
+
+  --radius: 12px;
+  --toolbar-height: 3.5rem;
+  --page-padding: clamp(1rem, 4vw, 3rem);
+  --content-width: 72rem;
+}
+
+/* An explicit choice from the theme switch pins the color scheme. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--toolbar-height) + 1rem);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

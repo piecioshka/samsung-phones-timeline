@@ -1,0 +1,62 @@
+{
+  "name": "samsung-phones-timeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port $(detect-port 3000)",
+    "build": "astro build",
+    "preview": "astro preview --port $(detect-port 3000)",
+    "start": "npm run preview",
+    "lint": "eslint .",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "share-images": "node --experimental-strip-types scripts/share-images.mjs",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.4",
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "detect-port": "^2.1.0",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^3.2.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^4.1.12"
+  },
+  "description": "Timeline of every Samsung smartphone announced for Europe and the US since 2009, grouped by announcement day.",
+  "license": "MIT",
+  "author": {
+    "name": "Piotr Kowalski",
+    "email": "piecioshka@gmail.com",
+    "url": "https://piecioshka.pl/"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/piecioshka/samsung-phones-timeline.git"
+  },
+  "keywords": [
+    "samsung",
+    "galaxy",
+    "smartphones",
+    "timeline",
+    "astro"
+  ],
+  "dependencies": {
+    "astro": "^7.4.8"
+  }
+}

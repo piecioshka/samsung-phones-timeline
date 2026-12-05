@@ -1,0 +1,44 @@
+---
+import { formatDateTime } from '@/lib/timeline';
+
+interface Props {
+  /** Text before the date, e.g. "Last updated". */
+  label: string;
+  /** ISO instant in UTC (`DATA_UPDATED_AT`). */
+  instant: string;
+}
+
+const { label, instant } = Astro.props;
+---
+
+<p class="updated">
+  {label}:{' '}
+  <time datetime={instant} data-local-time>
+    {formatDateTime(instant)}
+  </time>
+</p>
+
+<script>
+  import { formatDateTime } from '@/lib/timeline';
+
+  // The build renders the time in UTC; show it in the visitor's own zone.
+  // Without JavaScript the UTC text stays, and `datetime` keeps the instant.
+  for (const time of document.querySelectorAll<HTMLTimeElement>(
+    'time[data-local-time]',
+  )) {
+    if (!time.dateTime) continue;
+    time.textContent = formatDateTime(time.dateTime, null);
+  }
+</script>
+
+<style>
+  .updated {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .updated time {
+    color: var(--ink);
+  }
+</style>
