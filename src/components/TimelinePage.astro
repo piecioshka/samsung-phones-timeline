@@ -122,10 +122,10 @@ const jsonLd = serializeJsonLd([
   }
 
   /* Narrow screens: the switches sit above the heading, right-aligned. Wide
-     screens: they move to the title row, centered on its first line. */
+     screens: they take the top right corner of the header, beside the
+     eyebrow. */
   .header-inner {
     --title-size: clamp(2.25rem, 6vw, 4.5rem);
-    --utility-height: 2rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 1.5rem;
@@ -147,23 +147,19 @@ const jsonLd = serializeJsonLd([
       padding-top: clamp(1.5rem, 2.5vw, 2.25rem);
     }
 
-    .eyebrow {
-      grid-row: 1;
-    }
-
-    .title {
+    /* Scoped `.header-inner > *` outranks a lone class, so the placements
+       below repeat the parent. */
+    .header-inner .eyebrow {
       grid-column: 1;
-      grid-row: 2;
+      grid-row: 1;
+      align-self: end;
     }
 
-    .utility {
+    .header-inner .utility {
       grid-column: 2;
-      grid-row: 2;
+      grid-row: 1;
       align-self: start;
-      margin-bottom: 0;
-      margin-top: calc(
-        0.5rem + (var(--title-size) - var(--utility-height)) / 2
-      );
+      margin: 0;
     }
   }
 
