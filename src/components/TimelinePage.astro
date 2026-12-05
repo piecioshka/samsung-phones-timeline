@@ -121,11 +121,50 @@ const jsonLd = serializeJsonLd([
     padding: 1.25rem var(--page-padding) 2rem;
   }
 
+  /* Narrow screens: the switches sit above the heading, right-aligned. Wide
+     screens: they move to the title row, centered on its first line. */
+  .header-inner {
+    --title-size: clamp(2.25rem, 6vw, 4.5rem);
+    --utility-height: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+  }
+
+  .header-inner > * {
+    grid-column: 1 / -1;
+  }
+
   .utility {
     display: flex;
     justify-content: flex-end;
     gap: 0.75rem;
     margin-bottom: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  @media (min-width: 48rem) {
+    .header {
+      padding-top: clamp(1.5rem, 2.5vw, 2.25rem);
+    }
+
+    .eyebrow {
+      grid-row: 1;
+    }
+
+    .title {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .utility {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+      margin-bottom: 0;
+      margin-top: calc(
+        0.5rem + (var(--title-size) - var(--utility-height)) / 2
+      );
+    }
   }
 
   .header-inner,
@@ -146,7 +185,7 @@ const jsonLd = serializeJsonLd([
 
   .title {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-size: var(--title-size);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
