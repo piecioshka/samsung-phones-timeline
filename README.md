@@ -46,6 +46,10 @@ Timeline of every smartphone Samsung announced for Europe or the US since 2009, 
 
 Setup, scripts, tests, deployment and the dataset format: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Disclaimer ⚠️
+
+An independent, unofficial project, not affiliated with or endorsed by Samsung Electronics. Samsung, Galaxy and the product names are trademarks of Samsung Electronics Co., Ltd.
+
 ## License 📄
 
 [The MIT License](https://piecioshka.mit-license.org) @ 2026

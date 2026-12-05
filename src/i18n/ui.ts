@@ -59,6 +59,7 @@ interface Dictionary {
   /** Compact count of rumored models in the product-line index. */
   rumorsShort: PluralForms;
   footer: string;
+  disclaimer: string;
   themeLabel: string;
   themeSystem: string;
   themeLight: string;
@@ -122,6 +123,8 @@ export const UI: Record<Locale, Dictionary> = {
     rumorsShort: ['rumor', 'rumors'],
     footer:
       'Announcement dates follow Samsung Newsroom, with GSMArena and Wikipedia for older models. Phones announced on the same day are listed together; a filled marker means a launch event, a hollow one a press release or a quiet listing.',
+    disclaimer:
+      'An independent, unofficial project, not affiliated with or endorsed by Samsung Electronics. Samsung, Galaxy and the product names are trademarks of Samsung Electronics Co., Ltd.',
     themeLabel: 'Theme',
     themeSystem: 'System',
     themeLight: 'Light',
@@ -187,6 +190,8 @@ export const UI: Record<Locale, Dictionary> = {
     rumorsShort: ['plotka', 'plotki', 'plotek'],
     footer:
       'Daty zapowiedzi pochodzą z Samsung Newsroom, a dla starszych modeli z GSMArena i Wikipedii. Telefony zapowiedziane tego samego dnia są zebrane razem; pełny znacznik oznacza wydarzenie premierowe, pusty komunikat prasowy albo ciche wprowadzenie do oferty.',
+    disclaimer:
+      'Niezależny, nieoficjalny projekt, niezwiązany z Samsung Electronics i niezatwierdzony przez tę firmę. Samsung, Galaxy i nazwy produktów są znakami towarowymi Samsung Electronics Co., Ltd.',
     themeLabel: 'Motyw',
     themeSystem: 'Systemowy',
     themeLight: 'Jasny',
